@@ -102,7 +102,7 @@ input.oth:focus,textarea:focus,.form input:focus,.form select:focus{outline:none
 #showList li.none{cursor:default;color:var(--soft);font-size:14px}
 #showList li.none:hover{background:#fff}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.faq{margin-top:clamp(40px,10vh,150px);max-width:33ch;display:grid;gap:clamp(16px,2.6vh,30px)}
+.faq-m{display:none!important}.faq{margin-top:clamp(40px,10vh,150px);max-width:33ch;display:grid;gap:clamp(16px,2.6vh,30px)}
 .help{font-size:clamp(13px,.95vw,15px);font-weight:400;line-height:1.2}
 .help summary{cursor:pointer;list-style:none;font-size:clamp(14px,1.1vw,18px);font-weight:400;min-height:32px;display:inline-flex;align-items:center;gap:8px}
 .help summary::-webkit-details-marker{display:none}
@@ -121,7 +121,7 @@ input.oth:focus,textarea:focus,.form input:focus,.form select:focus{outline:none
 .case .yk{color:var(--gold);font-size:14px;font-weight:700;text-transform:uppercase;margin-bottom:18px}
 .case h2{font-size:clamp(24px,3vw,38px);font-weight:700;text-transform:uppercase;line-height:.92;max-width:20ch;margin-bottom:16px}
 .case .sub{font-size:15px;font-weight:500;max-width:60ch;line-height:1.35}
-@media(max-width:900px){.top{flex-wrap:nowrap}.split{grid-template-columns:1fr;padding:32px 22px;gap:28px;align-content:center}.photo{height:auto;width:100%;max-width:420px;aspect-ratio:997/1289}.txt{height:auto}.by{position:static;margin-top:28px}.txt .meta{margin-top:22px}.qgrid{grid-template-columns:1fr;gap:24px}.main{padding:36px 22px 0}.top{grid-template-columns:auto minmax(0,1fr) auto}.faq{margin-top:28px}}
+@media(max-width:900px){.top{flex-wrap:nowrap}.split{grid-template-columns:1fr;padding:32px 22px;gap:28px;align-content:center}.photo{height:auto;width:100%;max-width:420px;aspect-ratio:997/1289}.txt{height:auto}.by{position:static;margin-top:28px}.txt .meta{margin-top:22px}.qgrid{grid-template-columns:1fr;gap:24px}.main{padding:36px 22px 0}.top{grid-template-columns:auto minmax(0,1fr) auto}.faq{margin-top:28px}.faq-d{display:none!important}.faq-m{display:grid!important;margin-top:8px;max-width:none}}
 @media(max-width:600px){.mopts{grid-template-columns:repeat(5,minmax(0,1fr))}.mopts .mo:last-child{grid-column:1/-1}.mopts.wide{grid-template-columns:repeat(2,minmax(0,1fr))}.mopts.wide .mo:last-child{grid-column:auto}.helpcols{grid-template-columns:1fr}.tiles .opt{font-size:13px;padding:8px}.top .sec{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 .prog{height:1px;background:var(--line);margin:clamp(10px,1.6vh,16px) var(--edge) 0;position:relative}
@@ -306,7 +306,7 @@ function paint(anim = true) {
   if (view === 'you') {
     $('pill').textContent = ''; $('qcount').textContent = ''; $('prog').style.width = '0%';
     html = `<div class="qgrid"><div>${preview}<h2 class="qtext dr" tabindex="-1">First, which show are you answering for?</h2><div class="qsub dr">So we can send your benchmark, and keep to one response per show.</div>
-      <div class="faq dr">
+      <div class="faq faq-d dr">
         <details class="help"><summary>How we use your answers</summary><p>Individual answers stay with the research team. ASAO and other members only see combined results, and never for fewer than five shows.</p></details>
         <details class="help"><summary>What do I get for completing this?</summary><p>By completing this you will be entered into the prize draw to win a £100 voucher. You will also get a custom benchmark that you can use to help with your marketing in 2027.</p></details>
         <details class="help"><summary>How will the data be used?</summary><p>Your name and email are only used to send your show's benchmark and to make sure there's one response per show. They're stored securely, never shared or sold, and kept only so we can invite you to next year's survey. If you ask for a call, your phone number is only used to arrange it.</p></details>
@@ -319,7 +319,11 @@ function paint(anim = true) {
         <div><label for="email">Your email*</label><input id="email" type="email" value="${esc(A.email || '')}" autocomplete="email"><p class="note">Used only to send your show's benchmark.</p></div>
         <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
       </div>
-      <p class="err dr" id="err"></p><div class="acts">${btn('next', 'Next')}</div></div></div>`;
+      <p class="err dr" id="err"></p><div class="acts">${btn('next', 'Next')}</div></div>
+      <div class="faq faq-m dr">
+        <details class="help"><summary>How we use your answers</summary><p>Individual answers stay with the research team. ASAO and other members only see combined results, and never for fewer than five shows.</p></details>
+        <details class="help"><summary>What do I get for completing this?</summary><p>By completing this you will be entered into the prize draw to win a £100 voucher. You will also get a custom benchmark that you can use to help with your marketing in 2027.</p></details>
+        <details class="help"><summary>How will the data be used?</summary><p>Your name and email are only used to send your show's benchmark and to make sure there's one response per show. They're stored securely, never shared or sold, and kept only so we can invite you to next year's survey. If you ask for a call, your phone number is only used to arrange it.</p></details></div>`;
   } else if (view === 'q') {
     const q = QS[cur];
     $('pill').textContent = q.sec; $('qcount').textContent = `${q.n} / ${QTOTAL}`; $('prog').style.width = `${(cur + 1) / (QS.length + 1) * 100}%`;
