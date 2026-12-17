@@ -217,6 +217,11 @@ const S = [
   {id:'q21',n:21,label:'"We know which of our marketing drives ticket sales"',hint:'How much do you agree?',type:'scale',ends:['Strongly disagree','Strongly agree']},
   {id:'q22',n:22,label:'Share of 2026 visitors who were first-timers',hint:'Your best estimate',type:'tiles',extra:[DK],options:['0 to 10%','11 to 20%','21 to 30%','31 to 40%','41 to 50%','51 to 60%','61 to 70%','71 to 80%','81 to 90%','91 to 100%']},
   {id:'q23',n:23,label:'Which audience do you most want to grow?',type:'single',options:['Families','Young adults (18 to 30)','Farming community','Local non-farming residents','Visitors from further afield','Exhibitors and traders']}]},
+ {title:'Other audiences',qs:[
+  {id:'q34',n:0,label:'Besides visitors, who else do you actively market to?',hint:'Tick all that apply',type:'multi',none:'None of these',options:['Trade stand exhibitors','Sponsors','Competitors and entrants (livestock, equine, produce and so on)','Volunteers','Members or society members','Schools and groups','None of these']},
+  {id:'q35',n:0,label:'How full were your trade stands in 2026?',type:'single',options:['Sold out with a waiting list','Sold out','75 to 99% full','50 to 74% full','Under 50% full',"We don't sell trade stands"]},
+  {id:'q36',n:0,label:'How did your sponsorship income in 2026 compare with 2025?',type:'single',options:['Up','About the same','Down',"We don't have sponsors",DK]},
+  {id:'q37',n:0,label:'Which is hardest for your show to fill?',type:'single',options:['Visitor tickets','Trade stands','Sponsorship','Competitor entries','Volunteers']}]},
  {title:'Outlook',qs:[
   {id:'q30',n:0,label:'How confident are you about attendance at your 2027 show?',type:'single',options:['Very confident','Fairly confident','Neutral','Not very confident','Not at all confident']},
   {id:'q24',n:24,label:'Your top 3 marketing challenges',hint:'Pick up to 3',type:'multi',max:3,options:['Budget','Time or staff','Skills and knowledge','Reaching new audiences','Weather and late buying','Measuring results','Creating content','Rising ad costs','Getting committee buy-in']},
@@ -235,7 +240,7 @@ const TOTAL = QS.length + 2; // your show + questions + last step
 
 /* ---------- STATE ---------- */
 // Bump VERSION whenever the questions change, so answers saved by an older version are cleared.
-const VERSION = 11;
+const VERSION = 12;
 const KEY = 'asao-smr-2027';
 let A = {}; try { A = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { A = {}; }
 if (!A || typeof A !== 'object' || A._v !== VERSION) A = {_v: VERSION};
